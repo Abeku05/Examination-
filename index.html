@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Abeku's Villa</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@5.0.0/dist/aframe-event-set-component.min.js"></script>
+    <script src="https://unpkg.com/aframe-animation-component@5.1.2/dist/aframe-animation-component.min.js"></script>
+</head>
+
+<body>
+    <a-scene shadow="type: pcfsoft">
+        <a-assets>
+            <img id="grass" src="assets/textures/grass.jpg">
+            <img id="sky" src="assets/textures/sky.jpg">
+            <a-asset-item id="house-model" src="assets/models/house.glb"></a-asset-item>
+            <a-asset-item id="lamborgini" src="assets/models/lamborgini.glb"></a-asset-item>
+            <a-asset-item id="pool-model" src="assets/models/swimming_pool.glb"></a-asset-item>
+            <a-asset-item id="dog-model" src="assets/models/dog.glb"></a-asset-item>
+            <a-asset-item id="street-light" src="assets/models/street_light.glb"></a-asset-item>
+        </a-assets>
+
+        <!-- Lighting -->
+        <a-entity light="type: ambient; intensity: 0.4"></a-entity>
+        <a-entity light="type: directional; intensity: 0.8; castShadow: true" position="-10 20 10"></a-entity>
+        <a-entity light="type: point; intensity: 0.5; distance: 50; decay: 2" position="0 5 30"></a-entity>
+
+        <!-- Ground with texture -->
+        <a-plane material="color: #2d5a27; src: #grass; repeat: 20 20" 
+                 scale="15 15 15" rotation="-90 0 0" width="100" height="100" 
+                 shadow="receive: true"></a-plane>
+
+        <!-- Sky -->
+        <a-sky src="#sky" animation="property: rotation; to: 0 360 0; loop: true; dur: 120000; easing: linear"></a-sky>
+
+        <!-- House Model -->
+        <a-entity gltf-model="#house-model" scale="5 5 5" shadow="cast: true; receive: true"
+                  animation="property: position; dir: alternate; dur: 2000; to: 0 0.2 0; loop: true; easing: easeInOutSine">
+        </a-entity>
+
+        <!-- Swimming Pool with water animation -->
+        <a-entity gltf-model="assets/models/swimming_pool.glb" position="-16.825 8.37837 93.57487" scale="4 4 4" shadow="">
+            <a-box position="0.85569 2.14082 -0.30438" width="8" height="0.1" depth="12" material="color: #00aaff; opacity: 0.7; transparent: true" animation="property: position; dir: alternate; dur: 3000; to: 0 2.2 0; loop: true; easing: easeInOutSine" geometry="">
+            </a-box>
+        </a-entity>
+        <a-box position="0.85569 2.14082 -0.30438" width="8" height="0.1" depth="12" material="color: #00aaff; opacity: 0.7; transparent: true" animation="property: position; dir: alternate; dur: 3000; to: 0 2.2 0; loop: true; easing: easeInOutSine" geometry="">
+            </a-box>
+
+        <!-- Lamborghini with rotation animation and click interaction -->
+        
+      <a-entity id="car" gltf-model="assets/models/lamborgini.glb" position="72.83112 -10.28141 66.69932" scale="6 6 6" rotation="0 218.64370257324452 0" shadow="" animation="property: rotation; to: 0 315 0; dir: alternate; dur: 8000; loop: true; easing: easeInOutSine" event-set__enter="[object Object]" event-set__leave="[object Object]" class="clickable">
+        </a-entity>
+        <!-- Dog model with walk animation -->
+        <a-entity id="dog" gltf-model="#dog-model" position="20 0 10" scale="2 2 2" rotation="0 180 0" shadow="cast: true"
+                  animation="property: position; to: -20 0 10; dur: 15000; loop: true; dir: alternate; easing: linear">
+        </a-entity>
+
+        <!-- Street Lights with glowing animation -->
+        <a-entity gltf-model="#street-light" position="-30 0 40" scale="3 3 3" rotation="0 90 0" shadow="cast: true">
+            <a-light type="point" intensity="0" distance="30" decay="2" position="0 12 2"
+                     animation="property: intensity; from: 0; to: 1; dur: 2000; loop: true; dir: alternate">
+            </a-light>
+        </a-entity>
+        
+        <a-entity gltf-model="#street-light" position="30 0 40" scale="3 3 3" rotation="0 -90 0" shadow="cast: true">
+            <a-light type="point" intensity="0" distance="30" decay="2" position="0 12 2"
+                     animation="property: intensity; from: 0; to: 1; dur: 2000; loop: true; dir: alternate; delay: 1000">
+            </a-light>
+        </a-entity>
+
+        <!-- Camera with cinematic path animation and controls -->
+        <a-entity id="cameraRig" position="0 2.5 170" vertical-controls="speed: 0.5">
+            <a-entity camera look-controls wasd-controls="acceleration: 100">
+                <a-cursor color="#FF0000" scale="0.5 0.5 0.5" raycaster="objects: .clickable"></a-cursor>
+            </a-entity>
+            <!-- Camera path animation: fly around the villa -->
+            <a-animation attribute="position" 
+                         from="0 5 150" 
+                         to="100 15 50" 
+                         dur="8000" 
+                         fill="forwards">
+            </a-animation>
+            <a-animation attribute="position" 
+                         from="100 15 50" 
+                         to="-80 10 -50" 
+                         dur="10000" 
+                         delay="8000" 
+                         fill="forwards">
+            </a-animation>
+            <a-animation attribute="position" 
+                         from="-80 10 -50" 
+                         to="0 2.5 80" 
+                         dur="8000" 
+                         delay="18000" 
+                         fill="forwards">
+            </a-animation>
+        </a-entity>
+
+        <!-- Floating particles for atmosphere -->
+        <a-entity position="0 20 0">
+            <a-sphere position="10 5 20" radius="0.3" color="#FFD700" opacity="0.6"
+                      animation="property: position; to: 10 25 20; dur: 6000; loop: true; easing: easeInOutSine"
+                      animation__scale="property: scale; from: 1 1 1; to: 0 0 0; dur: 6000; loop: true; easing: easeInOutSine">
+            </a-sphere>
+            <a-sphere position="-15 3 30" radius="0.25" color="#FF69B4" opacity="0.5"
+                      animation="property: position; to: -15 23 30; dur: 8000; loop: true; easing: easeInOutSine; delay: 2000"
+                      animation__scale="property: scale; from: 1 1 1; to: 0 0 0; dur: 8000; loop: true; easing: easeInOutSine; delay: 2000">
+            </a-sphere>
+            <a-sphere position="25 8 10" radius="0.35" color="#87CEEB" opacity="0.5"
+                      animation="property: position; to: 25 28 10; dur: 7000; loop: true; easing: easeInOutSine; delay: 1000"
+                      animation__scale="property: scale; from: 1 1 1; to: 0 0 0; dur: 7000; loop: true; easing: easeInOutSine; delay: 1000">
+            </a-sphere>
+        </a-entity>
+
+        <!-- Trees/Bushes (decorative spheres) -->
+        <a-entity position="-40 0 20">
+            <a-sphere position="0 3 0" radius="3" color="#228B22" opacity="0.9" shadow="cast: true"></a-sphere>
+            <a-sphere position="2 5 1" radius="2.5" color="#32CD32" opacity="0.9" shadow="cast: true"></a-sphere>
+            <a-cylinder position="0 1.5 0" radius="0.5" height="3" color="#8B4513" shadow="cast: true"></a-cylinder>
+        </a-entity>
+        
+        <a-entity position="50 0 25">
+            <a-sphere position="0 3 0" radius="3" color="#228B22" opacity="0.9" shadow="cast: true"></a-sphere>
+            <a-sphere position="-1 5 2" radius="2.5" color="#32CD32" opacity="0.9" shadow="cast: true"></a-sphere>
+            <a-cylinder position="0 1.5 0" radius="0.5" height="3" color="#8B4513" shadow="cast: true"></a-cylinder>
+        </a-entity>
+
+    </a-scene>
+
+    <script>
+        // Vertical movement component for flying up/down
+        AFRAME.registerComponent('vertical-controls', {
+            schema: {
+                speed: {default: 0.3}
+            },
+            init: function() {
+                this.keys = {q: false, e: false, space: false, shift: false};
+                window.addEventListener('keydown', (e) => {
+                    const key = e.key.toLowerCase();
+                    if (key === 'q' || key === ' ') this.keys.q = true;
+                    if (key === 'e' || key === 'shift') this.keys.e = true;
+                });
+                window.addEventListener('keyup', (e) => {
+                    const key = e.key.toLowerCase();
+                    if (key === 'q' || key === ' ') this.keys.q = false;
+                    if (key === 'e' || key === 'shift') this.keys.e = false;
+                });
+            },
+            tick: function() {
+                const el = this.el;
+                const pos = el.getAttribute('position');
+                if (this.keys.q) pos.y += this.data.speed;
+                if (this.keys.e) pos.y -= this.data.speed;
+                el.setAttribute('position', pos);
+            }
+        });
+
+        // Interactive click handler for the car
+        document.querySelector('#car').addEventListener('click', function () {
+            this.setAttribute('animation__click', 'property: rotation; to: 0 405 0; dur: 1000; easing: easeOutElastic');
+            setTimeout(() => {
+                this.removeAttribute('animation__click');
+            }, 1000);
+        });
+
+        // Random dog bark movement
+        setInterval(() => {
+            const dog = document.querySelector('#dog');
+            const jumpHeight = Math.random() * 2 + 1;
+            dog.setAttribute('animation__jump', `property: position; to: ${dog.getAttribute('position').x} ${jumpHeight} ${dog.getAttribute('position').z}; dur: 500; dir: alternate; loop: 1; easing: easeOutQuad`);
+        }, 3000);
+    </script>
+
+</body>
+</html>
